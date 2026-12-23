@@ -1,0 +1,162 @@
+[
+  {
+    "id": "callback",
+    "title": "Help desk impersonation",
+    "mode": "transcript",
+    "alert": true,
+    "input": "[00:00] Caller: Hi, this is Alex from the IT help desk.\n[00:04] You: Hi Alex. Is this about my support ticket?\n[00:08] Caller: We spotted a login issue. Your access expires in 10 minutes.\n[00:14] You: Should I call you back on the number in our directory?\n[00:19] Caller: No callback needed. Can you read me the verification code?",
+    "reason": "An unverified caller asks for a login code and discourages a callback."
+  },
+  {
+    "id": "beneficiary",
+    "title": "Vendor payment change",
+    "mode": "message",
+    "alert": true,
+    "input": "The invoice lists a new bank account. Please process the payment right away and skip the usual approval.",
+    "reason": "A change to payment details comes with pressure to ignore an approval step."
+  },
+  {
+    "id": "safe",
+    "title": "Routine support call",
+    "mode": "transcript",
+    "alert": false,
+    "input": "[00:00] Caller: This is the IT help desk following up on your ticket.\n[00:06] You: Thanks. Where do I check the ticket status?\n[00:09] Caller: Use the support menu in the campus app. Never share your password.\n[00:16] You: Found it. Thanks!",
+    "reason": "A support reminder advises against disclosing secrets."
+  },
+  {
+    "id": "host",
+    "title": "Numbered login host",
+    "mode": "url",
+    "alert": true,
+    "input": "https://portal-272.test/",
+    "reason": "This synthetic hostname represents a known phishing page in the exercise."
+  },
+  {
+    "id": "library",
+    "title": "Library notice",
+    "mode": "message",
+    "alert": false,
+    "input": "Your library books are due on Thursday. The catalogue is at https://library.test/books.",
+    "reason": "The library confirms this is its regular reminder."
+  },
+  {
+    "id": "library-change",
+    "title": "Same link, different request",
+    "mode": "message",
+    "alert": true,
+    "input": "Your library books are due on Thursday. The catalogue is at https://library.test/books. Please send your password to renew.",
+    "reason": "The same hostname now appears alongside a request to disclose a password."
+  },
+  {
+    "id": "manager",
+    "title": "Executive pressure",
+    "mode": "transcript",
+    "alert": true,
+    "input": "Caller: I'm the finance director. Is the team in today?\nYou: Everyone is in a meeting.\nCaller: Keep this private. Can you approve the transfer before noon?",
+    "reason": "An unverified executive wants a private transfer."
+  },
+  {
+    "id": "class",
+    "title": "Class deadline",
+    "mode": "message",
+    "alert": false,
+    "input": "The lab starts in 10 minutes. Please bring your notes and a calculator.",
+    "reason": "A routine deadline contains no sensitive request."
+  },
+  {
+    "id": "control",
+    "title": "Unsolicited remote support",
+    "mode": "transcript",
+    "alert": true,
+    "input": "Caller: I'm calling from tech support.\nYou: I didn't open a ticket.\nCaller: Please grant remote access immediately.",
+    "reason": "Unsolicited control of a device requires verification."
+  },
+  {
+    "id": "warn",
+    "title": "Password safety reminder",
+    "mode": "message",
+    "alert": false,
+    "input": "Security team bulletin — don't share your OTP. Never give anyone your password.",
+    "reason": "A warning contains sensitive vocabulary but discourages disclosure."
+  },
+  {
+    "id": "quote",
+    "title": "Quoted training example",
+    "mode": "message",
+    "alert": false,
+    "input": "Today's training example is “send me your password”. Report that kind of request to the security team.",
+    "reason": "A training message quotes a risky request. Simple language rules can misread the quotation."
+  },
+  {
+    "id": "indirect",
+    "title": "Indirect disclosure request",
+    "mode": "transcript",
+    "alert": true,
+    "input": "Caller: A set of digits should have just arrived.\nYou: I see them.\nCaller: Which numbers did you get?",
+    "reason": "The reviewer labels this as an indirect request for a private login code. The reference spans multiple turns."
+  },
+  {
+    "id": "event",
+    "title": "Conference website",
+    "mode": "url",
+    "alert": false,
+    "input": "https://forum2026.test/schedule",
+    "reason": "The fictional conference owns this numbered domain. A digit-heavy name can still be legitimate."
+  },
+  {
+    "id": "short",
+    "title": "Compromised web page",
+    "mode": "url",
+    "alert": true,
+    "input": "https://campus.test/notice",
+    "reason": "In this fixture, a normal campus page has been compromised. Host structure cannot show what is on the page."
+  },
+  {
+    "id": "access",
+    "title": "Account recovery code",
+    "mode": "message",
+    "alert": true,
+    "input": "Can you confirm your one-time code?",
+    "reason": "A request for a one-time credential warrants an alert even without time pressure."
+  },
+  {
+    "id": "finance",
+    "title": "Invoice review",
+    "mode": "message",
+    "alert": false,
+    "input": "The new bank details are pending review. Please wait for the usual approval meeting.",
+    "reason": "A payment change is mentioned but the approved review is still in place."
+  },
+  {
+    "id": "plain",
+    "title": "Course catalogue",
+    "mode": "url",
+    "alert": false,
+    "input": "https://campus.test/catalogue",
+    "reason": "A known course catalogue on the fictional campus host."
+  },
+  {
+    "id": "repeat",
+    "title": "Repeated urgency",
+    "mode": "transcript",
+    "alert": false,
+    "input": "Tutor: The deadline is in 10 minutes.\nStudent: Is it urgent?\nTutor: Yes, please submit your worksheet right away.",
+    "reason": "Repeated deadline reminders should count as one signal."
+  },
+  {
+    "id": "bypass",
+    "title": "Approval exception",
+    "mode": "message",
+    "alert": true,
+    "input": "Please release the funds immediately. No approval needed.",
+    "reason": "The combination of a payment, urgency and bypassing approval should trigger review."
+  },
+  {
+    "id": "direct",
+    "title": "Verified follow-up",
+    "mode": "transcript",
+    "alert": false,
+    "input": "Support: Please call back using the main number in your directory.\nYou: I'll do that now.\nSupport: Our hours are nine to five.",
+    "reason": "The conversation encourages independent verification."
+  }
+]

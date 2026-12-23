@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crosscheck · Threat analyzer</title>
+  <link rel="icon" href="/brand.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/pages.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#analyzer"><img src="/brand.svg" width="34" height="38" alt="">Crosscheck</a>
+      <nav aria-label="Workspace">
+        <a href="#analyzer"><i data-icon="scan-line"></i>Analyzer</a>
+        <a href="#lab"><i data-icon="flask-conical"></i>Red team lab</a>
+        <a href="#model"><i data-icon="cpu"></i>Model card</a>
+      </nav>
+      <div class="utility">
+        <span class="local"><b></b> Local engine</span>
+        <button id="guide" class="plain"><i data-icon="book-open"></i>Guide</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="analyzer" hidden>
+      <div class="page-heading">
+        <div>
+          <h1>Threat analyzer</h1>
+          <p>Check conversations, messages, and URLs for signs of phishing.</p>
+        </div>
+        <div class="actions">
+          <button id="export"><i data-icon="download"></i>Export report</button>
+          <button id="new" class="primary"><i data-icon="plus"></i>New analysis</button>
+        </div>
+      </div>
+      <div id="workspace" class="workspace">
+        <article class="card source">
+          <div class="source-head">
+            <div class="source-title" id="case-title"></div>
+            <div class="actions">
+              <button class="small" id="examples"><i data-icon="layers"></i>Examples<i data-icon="chevron-down"></i></button>
+              <button class="square" id="edit" aria-label="Edit input" title="Edit input"><i data-icon="pencil"></i></button>
+            </div>
+          </div>
+          <div id="player" hidden>
+            <button id="play" title="Replay the text one turn at a time"></button>
+            <div id="wave"></div>
+            <span id="position"></span>
+            <div class="steps">
+              <button id="prev" class="plain square" aria-label="Previous turn"><i data-icon="chevron-left"></i></button>
+              <button id="next" class="plain square" aria-label="Next turn"><i data-icon="chevron-right"></i></button>
+            </div>
+          </div>
+          <div id="transcript"></div>
+        </article>
+        <article class="card risk">
+          <div class="panel-heading">
+            <h2><i data-icon="shield-check"></i>Risk assessment</h2>
+            <button id="scoring" class="plain square" aria-label="How scoring works" title="How scoring works"><i data-icon="info"></i></button>
+          </div>
+          <div id="verdict" aria-live="polite"></div>
+          <div id="signals"></div>
+        </article>
+      </div>
+      <article id="timeline" class="card" hidden></article>
+      <article id="url-report" class="card" hidden></article>
+      <article id="review" class="card" hidden></article>
+    </section>
+    <section id="lab" hidden></section>
+    <section id="model" hidden></section>
+    <div id="loading">Loading the local model…</div>
+    <footer><span><i data-icon="lock-keyhole"></i> Runs locally. No input is saved or sent to external services.</span><span>Crosscheck &nbsp; / &nbsp; v1.0</span></footer>
+  </main>
+  <dialog id="modal" aria-labelledby="modal-title"></dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
